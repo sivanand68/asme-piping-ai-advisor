@@ -91,6 +91,7 @@ with col2:
         Pipe: {nps_choice} (OD={od_mm} mm) | Material: {material_choice}
         Service: {service_choice} | Design P: {design_pressure_bar} Bar | Design T: {design_temp_c}°C | CA: {corrosion_mm} mm
         Calculated t_min: {t_min_mm:.2f} mm | Minimum Passing Schedule: {selected_schedule}.
+        FORMATTING RULE: Write in plain text ONLY. Do NOT use LaTeX, backslashes, or dollar signs ($) for math variables (write t_nom, t_min, and °C in plain text).
         In 3 concise bullet points, evaluate:
         1. Schedule & Mechanical Margin: Practical refinery suitability of {selected_schedule} at {design_pressure_bar} Bar.
         2. Metallurgy & Corrosion Suitability: Is {material_choice} safe for {service_choice} at {design_temp_c}°C? Flag any risks (e.g., High-Temp Sulfidic Corrosion above 260°C requiring Cr-Mo, HTHA Nelson Curve limits, NACE MR0175 hardness/PWHT, or Chloride SCC on SS316L).
@@ -101,11 +102,12 @@ with col2:
             for model_name in ["gemini-3.5-flash", "gemini-3.5-flash-lite", "gemma-4-31b-it"]:
                 try:
                     ai_response = client.models.generate_content(model=model_name, contents=prompt)
-                    clean_text = ai_response.text.replace("$\\rightarrow$", "→").replace("\\rightarrow", "→").replace("$", "\\$")
+                    clean_text = ai_response.text.replace("\\text{", "").replace("}", "").replace("$", "")
                     st.info(f"**AI Piping & Metallurgy Notes *(via {model_name})*:**\n\n{clean_text}")
                     break
                 except Exception as e:
                     time.sleep(2)
+
 
 st.divider()
 st.caption("⚠️ **Disclaimer:** Preliminary sizing per ASME B31.3 Eq. 3a using generalized allowable stress values. Final pipe class selection must be verified against official ASME B31.3 Table A-1, project piping material specifications (PMS), and NACE/API standards.")
