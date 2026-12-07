@@ -21,8 +21,10 @@ asme_pipes = {
 }
 
 # Approximate ASME B31.3 Allowable Stress S (in Bar) at moderate vs high temperature
+
 pipe_materials = {
-    "ASTM A106 Gr. B (Seamless Carbon Steel)": {"stress_low_temp": 1379, "stress_high_temp": 1150, "max_temp_c": 425},
+    "API 5L Gr. B (Seamless PSL2 - Hydrocarbon Standard)": {"stress_low_temp": 1379, "stress_high_temp": 1150, "max_temp_c": 400},
+    "ASTM A106 Gr. B (Seamless - Steam / Utility Standard)": {"stress_low_temp": 1379, "stress_high_temp": 1150, "max_temp_c": 425},
     "ASTM A335 P11 (1.25Cr - 0.5Mo Alloy Steel)": {"stress_low_temp": 1379, "stress_high_temp": 1290, "max_temp_c": 590},
     "ASTM A335 P22 (2.25Cr - 1Mo Alloy Steel)": {"stress_low_temp": 1379, "stress_high_temp": 1310, "max_temp_c": 600},
     "ASTM A312 TP316L (Austenitic Stainless Steel)": {"stress_low_temp": 1151, "stress_high_temp": 965, "max_temp_c": 650},
@@ -96,6 +98,7 @@ with col2:
         1. Schedule & Mechanical Margin: Practical refinery suitability of {selected_schedule} at {design_pressure_bar} Bar.
         2. Metallurgy & Corrosion Suitability: Is {material_choice} safe for {service_choice} at {design_temp_c}°C? Flag any risks (e.g., High-Temp Sulfidic Corrosion above 260°C requiring Cr-Mo, HTHA Nelson Curve limits, NACE MR0175 hardness/PWHT, or Chloride SCC on SS316L).
         3. Fabrication & Inspection Watchouts: PWHT, NDE/Radiography, or flange rating (ASME B16.5 Class 300/600) notes.
+        PMS CONVENTION RULE: Note that per major refinery PMS standards (such as EIL and Caltex), API 5L Gr. B Seamless (PSL2) is preferred for hydrocarbon and sour services due to stricter Carbon Equivalent (CE) and toughness controls, whereas ASTM A106 Gr. B is typically restricted to steam, condensate, and utility services. Flag this if A106 Gr. B is selected for hydrocarbon service.
         """
 
         with st.spinner("Consulting AI Piping & Metallurgy Specialist..."):
